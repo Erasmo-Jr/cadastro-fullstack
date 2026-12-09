@@ -1,4 +1,7 @@
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 import crud
@@ -120,3 +123,15 @@ def atualizar(cod: int, pessoa: PessoaEntrada):
 def excluir(cod: int):
     if not crud.excluir_pessoa(cod):
         raise HTTPException(status_code=404, detail=f"Pessoa com código {cod} não encontrada")
+
+
+# ---------- Tela web ----------
+
+# Serve a pasta "static" em /app. Como a tela e a API saem do mesmo servidor,
+# o navegador não precisa de nenhuma configuração extra (CORS) para chamar a API.
+# Fica no fim do arquivo para não competir com as rotas acima.
+app.mount(
+    "/app",
+    StaticFiles(directory=Path(__file__).parent / "static", html=True),
+    name="tela",
+)

@@ -1,0 +1,95 @@
+:root {
+    --fundo: #f4f5f7;
+    --cartao: #ffffff;
+    --texto: #1f2933;
+    --texto-suave: #616e7c;
+    --borda: #d9dde3;
+    --destaque: #2563eb;
+    --perigo: #dc2626;
+    --sucesso: #15803d;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fundo: #11151c;
+        --cartao: #1b212b;
+        --texto: #e6e9ee;
+        --texto-suave: #9aa5b1;
+        --borda: #2d3643;
+        --destaque: #60a5fa;
+        --perigo: #f87171;
+        --sucesso: #4ade80;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+h1 { margin: 0 0 20px; font-size: 1.6rem; }
+h2 { margin: 0 0 14px; font-size: 1.1rem; }
+
+.cartao {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+form { display: flex; flex-direction: column; gap: 12px; }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--texto-suave); }
+
+input {
+    padding: 9px 10px;
+    font-size: 1rem;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+input:focus-visible, button:focus-visible { outline: 2px solid var(--destaque); outline-offset: 1px; }
+
+button {
+    padding: 9px 16px;
+    font-size: 0.95rem;
+    border: 1px solid var(--destaque);
+    border-radius: 6px;
+    background: var(--destaque);
+    color: #fff;
+    cursor: pointer;
+}
+
+button.secundario { background: transparent; color: var(--destaque); }
+button.perigo { background: transparent; color: var(--perigo); border-color: var(--perigo); }
+button.pequeno { padding: 4px 10px; font-size: 0.85rem; }
+
+.acoes { display: flex; gap: 8px; }
+
+.busca { flex-direction: row; flex-wrap: wrap; margin-bottom: 14px; }
+.busca input { flex: 1; min-width: 160px; }
+
+#mensagem { min-height: 1.2em; margin: 12px 0 0; font-size: 0.9rem; }
+#mensagem.erro { color: var(--perigo); }
+#mensagem.sucesso { color: var(--sucesso); }
+
+.rolagem { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--borda); }
+th { font-size: 0.8rem; text-transform: uppercase; color: var(--texto-suave); }
+
+#vazio { color: var(--texto-suave); margin: 12px 0 0; }

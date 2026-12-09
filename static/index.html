@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de Pessoas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h1>Cadastro de Pessoas</h1>
+
+    <section class="cartao">
+        <h2 id="titulo-form">Nova pessoa</h2>
+        <form id="form-pessoa">
+            <label>Nome
+                <input id="nome" type="text" required>
+            </label>
+            <label>Altura (metros)
+                <input id="altura" type="text" inputmode="decimal" placeholder="1,74" required>
+            </label>
+            <div class="acoes">
+                <button type="submit" id="btn-salvar">Cadastrar</button>
+                <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar</button>
+            </div>
+        </form>
+        <p id="mensagem" role="status"></p>
+    </section>
+
+    <section class="cartao">
+        <h2>Pessoas cadastradas</h2>
+        <form id="form-busca" class="busca">
+            <input id="busca" type="search" placeholder="Buscar por nome">
+            <button type="submit">Buscar</button>
+            <button type="button" id="btn-limpar" class="secundario">Limpar</button>
+        </form>
+
+        <div class="rolagem">
+            <table>
+                <thead>
+                    <tr><th>Cód</th><th>Nome</th><th>Altura</th><th>Ações</th></tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </div>
+        <p id="vazio" hidden>Nenhuma pessoa encontrada.</p>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
