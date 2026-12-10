@@ -135,3 +135,17 @@ app.mount(
     StaticFiles(directory=Path(__file__).parent / "static", html=True),
     name="tela",
 )
+
+
+# ---------- Execução direta ----------
+
+# Permite rodar este arquivo com o botão verde (Run) do PyCharm, sem digitar comando.
+if __name__ == "__main__":
+    import threading
+    import webbrowser
+
+    import uvicorn
+
+    # Abre a tela no navegador 1,5 s depois, tempo da API terminar de subir
+    threading.Timer(1.5, webbrowser.open, args=["http://127.0.0.1:8000/app/"]).start()
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
