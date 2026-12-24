@@ -1,6 +1,6 @@
 # Cadastro Fullstack
 
-API REST de cadastro de pessoas (nome e altura) feita com **FastAPI** e **SQLite**, com uma tela web em HTML, CSS e JavaScript que consome a própria API.
+API REST de cadastro de pessoas (nome e altura) feita com **FastAPI**, com **PostgreSQL** (via `DATABASE_URL`) ou **SQLite** local, com uma tela web em HTML, CSS e JavaScript que consome a própria API.
 
 O projeto nasceu de um exercício de CRUD feito no terminal com `sqlite3` e foi evoluindo para uma aplicação full stack: o banco de dados e as regras ficaram na API, e o menu de terminal virou uma página no navegador.
 
@@ -21,7 +21,7 @@ O projeto nasceu de um exercício de CRUD feito no terminal com `sqlite3` e foi 
 ## Tecnologias
 
 - **Python** e **FastAPI** (API e validação com Pydantic)
-- **SQLite** (módulo `sqlite3` do Python)
+- **PostgreSQL** com `psycopg` quando `DATABASE_URL` está definida; **SQLite** local como modo simples sem configuração
 - **HTML, CSS e JavaScript** puro, sem frameworks, usando `fetch` para falar com a API
 - **Uvicorn** como servidor
 
@@ -88,14 +88,23 @@ O `python main.py` liga o servidor e abre a tela no navegador. Se preferir abrir
 
 No Windows, também dá para dar um clique duplo no `iniciar.bat`, que ativa o ambiente, liga a API e abre a tela.
 
-O arquivo `cadastro.db` é criado automaticamente na primeira execução e não vai para o repositório.
+Sem nenhuma configuração, o arquivo `cadastro.db` (SQLite) é criado automaticamente na primeira execução e não vai para o repositório.
+
+Para usar **PostgreSQL**, crie um banco chamado `cadastro`, instale as dependências e defina a variável `DATABASE_URL` antes de iniciar (veja `.env.example`):
+
+```powershell
+$env:DATABASE_URL = "postgresql://usuario:senha@localhost:5432/cadastro"
+python main.py
+```
+
+A senha fica só na sua máquina, nunca no repositório. A tabela `pessoas` é criada automaticamente na primeira execução nos dois bancos.
 
 ## Estrutura do projeto
 
 ```
 cadastro-fullstack/
 ├── main.py            # rotas e validação (FastAPI)
-├── crud.py            # acesso ao banco SQLite
+├── crud.py            # acesso ao banco (PostgreSQL ou SQLite)
 ├── static/
 │   ├── index.html
 │   ├── style.css
@@ -112,13 +121,14 @@ cadastro-fullstack/
 - Validação de dados na entrada com modelos Pydantic, e modelos separados para entrada e saída.
 - Separação entre a camada de dados e a camada de API.
 - Consultas SQL parametrizadas, que evitam injeção de SQL.
+- Mesmo código de acesso rodando em SQLite e PostgreSQL, trocando só pela variável `DATABASE_URL`.
 - Consumo de API com `fetch` e `async/await`, tratamento de erros e atualização da tela sem recarregar a página.
 - Renderização segura no navegador (`textContent` em vez de `innerHTML`), evitando XSS.
 - Versionamento com Git e GitHub e recriação do ambiente em outra máquina com `requirements.txt`.
 
 ## Próximos passos
 
-- Trocar o SQLite por PostgreSQL.
+- Publicar com PostgreSQL gerenciado e variáveis de ambiente.
 - Adicionar testes automatizados.
 - Publicar a aplicação online.
 

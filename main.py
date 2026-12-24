@@ -8,7 +8,7 @@ import crud
 
 app = FastAPI(
     title="API de Cadastro",
-    description="CRUD de pessoas (nome e altura) feito com FastAPI e SQLite.",
+    description="CRUD de pessoas (nome e altura) feito com FastAPI e PostgreSQL/SQLite.",
 )
 
 crud.criar_banco()  # garante que a tabela existe quando a API sobe
